@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: vanguard-erp
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vanguard_erp
+    username: vanguard_admin
+    password: vanguard_secure_pwd
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    # Disable OSIV so EntityManager isn't prematurely bound to the default schema
+    # before the Controller parses the tenant ID from the request body.
+    open-in-view: false
+    # Disable automated DDL generation, Flyway handles schema definition
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        # Dialect for PostgreSQL
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Disable Flyway from running automatically at startup against the public schema
+  # We will manually trigger Flyway programmatically per-tenant
+  flyway:
+    enabled: false
+
+server:
+  port: 8080
+
+# Custom JWT Configuration properties
+jwt:
+  # HS256 requires a 256-bit (32 byte) key. This is a Base64-encoded string.
+  secret: YmFzZTY0LWVuY29kZWQtc2VjcmV0LWtleS12YW5ndWFyZC1lcnAtMjU2LWJpdC1rZXk=
+  expiration: 86400000 # 24 hours in ms

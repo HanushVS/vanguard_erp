@@ -1,0 +1,45 @@
+===================================================
+VanguardERP - Windows Testing Guide
+===================================================
+
+Prerequisites:
+1. Docker Desktop installed on your Windows machine.
+2. Java 17+ and Maven installed.
+
+---------------------------------------------------
+STEP 1: Start the PostgreSQL Database
+---------------------------------------------------
+1. Open your Start Menu, search for "PowerShell", and open it.
+2. Navigate to your project directory by running:
+   cd c:\Users\Dell\Videos\Hanush\proactt
+3. Run the following command:
+   docker-compose up -d
+
+(This securely spins up the database in the background and prepares the tables).
+
+---------------------------------------------------
+STEP 2: Start the Spring Boot Server
+---------------------------------------------------
+1. Open a SECOND PowerShell window.
+2. Navigate to your project directory again:
+   cd c:\Users\Dell\Videos\Hanush\proactt
+3. Run the following command:
+   mvn spring-boot:run
+
+(Wait 10-20 seconds until you see "Started VanguardErpApplication" in the text logs. Leave this window open!)
+
+---------------------------------------------------
+STEP 3: Trigger the Multi-Tenant Onboarding API
+---------------------------------------------------
+1. Open a THIRD PowerShell window.
+2. Copy and paste the exact block of code below into the PowerShell window, then press Enter:
+
+$body = @{
+    companyName = "Acme Corp"
+    adminEmail = "admin@acme.com"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:8080/api/public/onboard" -Method Post -Headers @{"Content-Type"="application/json"} -Body $body
+
+3. If everything worked, you will see a success message returning a unique Tenant ID!
+   (The Spring Boot application just dynamically created an entirely new PostgreSQL database schema solely for Acme Corp and ran the Flyway migrations for it).

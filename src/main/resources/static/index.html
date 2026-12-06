@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanguard ERP | Retail Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =============================================
+         SCREEN 1: ONBOARDING
+    ============================================= -->
+    <div id="screen-onboard" class="screen active">
+        <div class="split-layout">
+            <div class="brand-section">
+                <div class="brand-content">
+                    <h1>Vanguard<span>ERP</span></h1>
+                    <p class="tagline">Enterprise retail architecture, scaled for everyone.</p>
+                    <p class="description">Experience true data isolation. Our automated onboarding engine provisions a dedicated PostgreSQL schema for your organization in milliseconds.</p>
+                    <div class="feature-list">
+                        <div class="feature"><span class="icon">⚡</span><span>Instant Schema Provisioning</span></div>
+                        <div class="feature"><span class="icon">🔒</span><span>Role-Based Access Control</span></div>
+                        <div class="feature"><span class="icon">🛒</span><span>Products, Inventory & Sales</span></div>
+                    </div>
+                </div>
+                <div class="brand-bg-glow"></div>
+            </div>
+            <div class="form-section">
+                <div class="glass-card">
+                    <h2>Join the Platform</h2>
+                    <p>Register your company and become the Admin.</p>
+                    <form id="onboardForm">
+                        <div class="input-group">
+                            <label for="companyName">Company Name</label>
+                            <input type="text" id="companyName" placeholder="e.g. Acme Retail" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="adminName">Your Full Name</label>
+                            <input type="text" id="adminName" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="adminEmail">Admin Email</label>
+                            <input type="email" id="adminEmail" placeholder="admin@acmeretail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="adminPassword">Create Password</label>
+                            <input type="password" id="adminPassword" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" id="onboardBtn">
+                            <span class="btn-text">Provision Tenant</span>
+                            <div class="loader" style="display:none;"></div>
+                        </button>
+                    </form>
+                    <div id="onboardResult" class="result-card" style="display:none;"></div>
+                    <div id="onboardError" class="error-card" style="display:none;"></div>
+                    <p class="switch-link">Already have a company? <a href="#" id="goToLogin">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         SCREEN 2: LOGIN
+    ============================================= -->
+    <div id="screen-login" class="screen">
+        <div class="centered-layout">
+            <div class="glass-card login-card">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your company workspace.</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="loginTenantId">Tenant ID</label>
+                        <input type="text" id="loginTenantId" placeholder="e.g. acmeretail_a1b2c3d4" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="you@company.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" id="loginBtn">
+                        <span class="btn-text">Login</span>
+                        <div class="loader" style="display:none;"></div>
+                    </button>
+                </form>
+                <div id="loginError" class="error-card" style="display:none;"></div>
+                <p class="switch-link">New company? <a href="#" id="goToOnboard">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         SCREEN 3: DASHBOARD
+    ============================================= -->
+    <div id="screen-dashboard" class="screen">
+        <nav class="dashboard-nav">
+            <div class="nav-brand">Vanguard<span>ERP</span></div>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-target="usersTab">Profile & Users</button>
+                <button class="tab-btn" data-target="productsTab">Products</button>
+                <button class="tab-btn" data-target="inventoryTab">Inventory</button>
+                <button class="tab-btn" data-target="salesTab">Sales</button>
+            </div>
+
+            <div class="nav-info">
+                <span id="navUser" class="nav-user"></span>
+                <span id="navRole" class="role-badge"></span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+
+            <!-- ================= USERS TAB ================= -->
+            <div id="usersTab" class="tab-content active">
+                <div class="dash-card profile-card">
+                    <h3>My Profile</h3>
+                    <div id="profileInfo" class="profile-info"></div>
+                </div>
+
+                <div id="adminPanel" class="dash-card admin-panel" style="display:none;">
+                    <div class="admin-header">
+                        <h3>Team Members</h3>
+                        <button id="showAddUserBtn" class="action-btn">+ Add User</button>
+                    </div>
+                    <div id="addUserForm" class="add-form" style="display:none;">
+                        <div class="input-row">
+                            <input type="text" id="newUserName" placeholder="Full Name">
+                            <input type="email" id="newUserEmail" placeholder="Email">
+                        </div>
+                        <div class="input-row">
+                            <input type="password" id="newUserPassword" placeholder="Password">
+                            <select id="newUserRole">
+                                <option value="USER">User</option>
+                                <option value="ADMIN" disabled>Admin (Max 1)</option>
+                            </select>
+                        </div>
+                        <button id="createUserBtn" class="submit-action-btn">Create User</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="usersTable">
+                            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="userOnlyPanel" class="dash-card user-only-panel" style="display:none;">
+                    <h3>View-Only Mode Active</h3>
+                    <p>As a USER, you can view the product catalog, inventory, and sales data, but you cannot edit or add new records.</p>
+                </div>
+            </div>
+
+            <!-- ================= PRODUCTS TAB ================= -->
+            <div id="productsTab" class="tab-content" style="display:none;">
+                <div class="dash-card">
+                    <div class="admin-header">
+                        <h3>Product Catalog</h3>
+                        <button id="showAddProductBtn" class="action-btn admin-only-ui" style="display:none;">+ Add Product</button>
+                    </div>
+                    <div id="addProductForm" class="add-form" style="display:none;">
+                        <div class="input-row">
+                            <input type="text" id="prodSku" placeholder="SKU (e.g. PRD-001)">
+                            <input type="text" id="prodName" placeholder="Product Name">
+                        </div>
+                        <div class="input-row">
+                            <input type="text" id="prodDesc" placeholder="Description">
+                            <input type="number" id="prodPrice" placeholder="Price (e.g. 99.99)" step="0.01">
+                        </div>
+                        <button id="createProductBtn" class="submit-action-btn">Save Product</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="productsTable">
+                            <thead><tr><th>ID</th><th>SKU</th><th>Name</th><th>Price</th><th>Added On</th></tr></thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= INVENTORY TAB ================= -->
+            <div id="inventoryTab" class="tab-content" style="display:none;">
+                <div class="dash-card">
+                    <div class="admin-header">
+                        <h3>Inventory Manager</h3>
+                        <button id="showAdjustStockBtn" class="action-btn admin-only-ui" style="display:none;">Adjust Stock</button>
+                    </div>
+                    <div id="adjustStockForm" class="add-form" style="display:none;">
+                        <div class="input-row">
+                            <select id="stockProductId">
+                                <option value="">Select Product...</option>
+                            </select>
+                            <input type="number" id="stockQty" placeholder="New Total Quantity">
+                        </div>
+                        <button id="updateStockBtn" class="submit-action-btn">Update Stock</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="inventoryTable">
+                            <thead><tr><th>Product Name</th><th>SKU</th><th>Current Stock</th><th>Last Updated</th></tr></thead>
+                            <tbody id="inventoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SALES TAB ================= -->
+            <div id="salesTab" class="tab-content" style="display:none;">
+                <div class="dash-card">
+                    <div class="admin-header">
+                        <h3>Sales Ledger</h3>
+                        <button id="showLogSaleBtn" class="action-btn admin-only-ui" style="display:none;">+ Log Sale</button>
+                    </div>
+                    <div id="logSaleForm" class="add-form" style="display:none;">
+                        <div class="input-row">
+                            <select id="saleProductId">
+                                <option value="">Select Product to Sell...</option>
+                            </select>
+                            <input type="number" id="saleQty" placeholder="Quantity Sold">
+                        </div>
+                        <button id="createSaleBtn" class="submit-action-btn">Record Sale</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="salesTable">
+                            <thead><tr><th>Sale ID</th><th>Product</th><th>Qty</th><th>Total Price</th><th>Date</th><th>Salesperson</th></tr></thead>
+                            <tbody id="salesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

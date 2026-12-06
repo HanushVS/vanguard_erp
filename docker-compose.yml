@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: vanguard_postgres
+    environment:
+      POSTGRES_DB: vanguard_erp
+      POSTGRES_USER: vanguard_admin
+      POSTGRES_PASSWORD: vanguard_secure_pwd
+    ports:
+      - "5432:5432"
+    volumes:
+      # This maps our local init script to automatically run when the DB starts
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
